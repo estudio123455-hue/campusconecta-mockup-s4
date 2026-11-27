@@ -7,9 +7,9 @@ import Navbar from "@/components/Navbar";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "CampusConecta | Eventos y Talleres Universitarios",
+  title: "CampusConecta",
   description:
-    "Plataforma web de gestión de eventos, talleres y espacios universitarios.",
+    "Plataforma Web de Gestión de Eventos, Talleres y Espacios Universitarios",
 };
 
 export default function RootLayout({

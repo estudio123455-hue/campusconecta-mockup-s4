@@ -3,7 +3,7 @@
 import React, { Suspense, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bell, Eye, GraduationCap } from "lucide-react";
+import { Bell, Eye } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 
 function NavbarContent() {
@@ -40,17 +40,11 @@ function NavbarContent() {
           href="/"
           className="flex items-center gap-2.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#1D4ED8] text-white">
-            <GraduationCap className="h-5 w-5" aria-hidden="true" />
-          </span>
-          <div className="leading-tight">
-            <span className="block text-base font-bold text-[#1E3A8A]">
-              campus<span className="text-[#1D4ED8]">conecta</span>
-            </span>
-            <span className="hidden text-[10px] font-medium tracking-wider text-slate-500 sm:block">
-              {t.brandTagline}
-            </span>
-          </div>
+          <img
+            src="/campusConecta.jpg"
+            alt="CampusConecta — Tu campus. Más conectado."
+            className="h-10 w-10 rounded-full border border-slate-200 object-cover shadow-2xs"
+          />
         </Link>
 
         <nav
