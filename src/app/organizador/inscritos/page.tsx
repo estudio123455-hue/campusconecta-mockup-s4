@@ -6,6 +6,7 @@ import {
   BarChart3,
   CheckCircle2,
   Clock,
+  Download,
   PlusCircle,
   Search,
   UserCheck,
@@ -72,6 +73,29 @@ export default function OrganizerAttendeesPage() {
     );
   }, [eventAttendees, query]);
 
+  const handleExportCsv = () => {
+    const rows = [
+      ["Codigo", "Nombre", "Correo", "Estado", "CheckIn"],
+      ...eventAttendees.map((a) => [
+        a.studentCode,
+        a.name,
+        a.email,
+        a.status,
+        a.checkedIn ? "Si" : "No",
+      ]),
+    ];
+    const csv = rows
+      .map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(","))
+      .join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `inscritos-${selectedEvent?.id ?? "evento"}.csv`;
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
@@ -86,13 +110,24 @@ export default function OrganizerAttendeesPage() {
           </h1>
         </div>
 
-        <Link
-          href="/organizador/crear"
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#1D4ED8] px-4 text-xs font-semibold text-white transition hover:bg-[#1E40AF] focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
-        >
-          <PlusCircle className="h-4 w-4" aria-hidden="true" />
-          <span>{locale === "es" ? "Nuevo evento" : "New event"}</span>
-        </Link>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={handleExportCsv}
+            disabled={eventAttendees.length === 0}
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+          >
+            <Download className="h-4 w-4 text-[#1D4ED8]" aria-hidden="true" />
+            <span>{locale === "es" ? "Exportar CSV" : "Export CSV"}</span>
+          </button>
+          <Link
+            href="/organizador/crear"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#1D4ED8] px-4 text-xs font-semibold text-white transition hover:bg-[#1E40AF] focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+          >
+            <PlusCircle className="h-4 w-4" aria-hidden="true" />
+            <span>{locale === "es" ? "Nuevo evento" : "New event"}</span>
+          </Link>
+        </div>
       </div>
 
       <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
